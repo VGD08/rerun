@@ -3,10 +3,11 @@
 namespace App\Http\Controllers;
 
 use App\Models\game;
+use Illuminate\Http\Request;
 use App\Http\Requests\StoregameRequest;
 use App\Http\Requests\UpdategameRequest;
 
-class GameController extends Controller
+class GameController 
 {
     /**
      * Display a listing of the resource.
@@ -14,6 +15,7 @@ class GameController extends Controller
     public function index()
     {
         $spelletjes = Game::all();
+        
     return view('games', compact('spelletjes'));
     }
 
@@ -35,7 +37,9 @@ class GameController extends Controller
             "price"=> "required",
         ]);
 
-        Game::created($validated);
+        Game::create($validated);
+
+        return redirect("/games");
         return view('users', compact(var_name: "username"));
     }
 
@@ -44,7 +48,8 @@ class GameController extends Controller
      */
     public function show(game $game)
     {
-        return view('create');
+        return view('games.show', compact('game'));
+        
     }
 
     /**
@@ -52,7 +57,8 @@ class GameController extends Controller
      */
     public function edit(game $game)
     {
-        dd($game);
+        
+        return view('edit', compact('game'));
     }
 
     /**
@@ -60,7 +66,14 @@ class GameController extends Controller
      */
     public function update(UpdategameRequest $request, game $game)
     {
-        //
+        $validated = $request->validate([
+            "name"=> "required",
+            "price"=> "required",
+        ]);
+
+        $game->update($validated);
+
+        return redirect("/games");
     }
 
     /**
@@ -68,6 +81,8 @@ class GameController extends Controller
      */
     public function destroy(game $game)
     {
-        //
+        $game->delete();
+
+        return redirect("/games");
     }
 }

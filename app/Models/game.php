@@ -9,4 +9,7 @@ class game extends Model
 {
     /** @use HasFactory<\Database\Factories\GameFactory> */
     use HasFactory;
+
+    protected $fillable = ["name", "price"];
 }
+

@@ -26,10 +26,10 @@
         <form action="{{url("/games")}}" method="POST">
             @csrf
             <label for="title">title game</label>
-            <input type="text">
+            <input type="text" name="name" id="name" value="{{old ("name")}}" required>
 
             <label for="price">price game</label>
-            <input type="text">
+            <input type="number" name="price" id="price" value="{{old ("price")}}" required>
 
             <input type="submit" value="Submit">
         </form>

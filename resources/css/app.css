@@ -45,3 +45,9 @@ nav{
     color: rgb(255, 255, 255);
     background-color: navy;
 }
+
+input{
+    background-color: transparent;
+    border-color: black;
+    border-width:1px;
+}

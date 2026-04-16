@@ -15,9 +15,9 @@
     <ul>
         <li><a href="{{ url('/')}}">welcome</a></li>
         
-        <li><a href="users">users</a></li>
-        <li><a href="games">games</a></li>
-        <li><a href="create">create</a></li>
+        <li><a href="/users">users</a></li>
+        <li><a href="/games">games</a></li>
+        <li><a href="/games/create">create</a></li>
         
     </ul>
 </nav>

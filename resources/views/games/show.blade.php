@@ -1,0 +1,1 @@
+@show{{$game->name}} - €{{ $game->price }}
